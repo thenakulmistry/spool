@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Spool",
+  "name": "Spool: Speed & Progress Bar for Instagram Reels",
   "version": "1.0.0",
-  "description": "A minimal progress bar and 1x/2x toggle for Instagram Reels on desktop.",
+  "description": "A minimal progress bar and 1x/2x speed toggle for Instagram Reels on desktop. Light, fast and hidden until you need it.",
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",

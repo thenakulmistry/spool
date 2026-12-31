@@ -11,7 +11,8 @@
   z-index: 9999;
   right: 52px;
   bottom: 16px;
-  left: 16px;
+  /* On wide videos the caption sits bottom left, so the bar starts after it. */
+  left: max(16px, 100% - 500px);
   display: flex;
   gap: 8px;
   height: 28px;

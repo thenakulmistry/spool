@@ -1,6 +1,6 @@
 # Spool
 
-A tiny Chrome extension that adds a progress bar and a speed toggle to Instagram Reels on desktop.
+A minimal, lightweight Chrome extension that adds a progress bar and a speed toggle to Instagram Reels on desktop.
 
 ![A reel with Spool's progress bar, time and speed toggle at the bottom](store/screenshot-1.png)
 
@@ -9,6 +9,7 @@ A tiny Chrome extension that adds a progress bar and a speed toggle to Instagram
 - **Seek:** click or drag the progress bar, with the time shown as you hover.
 - **Speed:** switch between 1x and 2x. Your choice is remembered.
 - **Out of the way:** the controls sit beside the sound icon and stay hidden until you hover over them.
+- **Light:** about 10 KB of code, and nothing animates while the controls are hidden.
 
 It works on reels and on videos in the feed. Stories are left alone.
 

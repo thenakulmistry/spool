@@ -1,6 +1,9 @@
 # Private build, not published
 personal/
 
+# Screenshots taken while testing
+/Screenshot *.png
+
 # Packaged builds
 *.zip
 
