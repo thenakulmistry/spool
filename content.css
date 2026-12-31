@@ -1,0 +1,180 @@
+.spool-bar,
+.spool-bar * {
+  all: unset;
+  box-sizing: border-box;
+}
+
+/* Lines up with Instagram's sound icon: a 28px circle, 16px from the right and
+   bottom edges. The right offset leaves room for it plus an 8px gap. */
+.spool-bar {
+  position: absolute;
+  z-index: 9999;
+  right: 52px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  height: 28px;
+  direction: ltr;
+  /* The gap lets clicks through to Instagram. */
+  pointer-events: none;
+}
+
+/* Same look as the sound icon. */
+.spool-track,
+.spool-button,
+.spool-time {
+  height: 28px;
+  border-radius: 14px;
+  background: rgba(50, 50, 50, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.spool-track,
+.spool-button {
+  cursor: pointer;
+  pointer-events: auto;
+  /* Hidden until hovered. The delay stops it flickering as the mouse crosses
+     the gap. Fading .spool-bar instead would switch the blur off mid-fade. */
+  opacity: 0;
+  transition: opacity 0.25s 0.4s, background-color 0.2s;
+}
+
+.spool-bar:hover > .spool-track,
+.spool-bar:hover > .spool-button,
+.spool-bar:active > .spool-track,
+.spool-bar:active > .spool-button {
+  opacity: 1;
+  transition: opacity 0.15s, background-color 0.2s;
+}
+
+.spool-track {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 0 12px;
+  touch-action: none;
+}
+
+.spool-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: height 0.12s;
+}
+
+.spool-track:hover .spool-line,
+.spool-track:active .spool-line {
+  height: 5px;
+}
+
+.spool-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.spool-button {
+  flex: none;
+  width: 28px;
+  overflow: hidden;
+  color: #fff;
+  font: 600 12px/28px system-ui, sans-serif;
+  text-align: center;
+  user-select: none;
+}
+
+/* Sits above the progress bar and follows the cursor. */
+.spool-time {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  display: none;
+  width: 88px;
+  color: #fff;
+  font: 600 12px/28px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.spool-time.spool-show {
+  display: block;
+}
+
+.spool-button span {
+  display: block;
+  transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+/* Press: the symbol sinks quickly, then springs back. The circle keeps its size
+   so a click near its edge can't miss. */
+.spool-bar .spool-button:active {
+  background-color: rgba(255, 255, 255, 0.25);
+  transition-duration: 0.05s;
+}
+
+.spool-button:active span {
+  scale: 0.75;
+  transition-duration: 0.05s;
+}
+
+/* 2x leans forward with streaks trailing behind it. */
+.spool-rate {
+  position: relative;
+}
+
+.spool-fast {
+  font-style: italic;
+  font-weight: 800;
+}
+
+.spool-fast::before,
+.spool-fast::after {
+  --streak: linear-gradient(90deg, transparent, #fff);
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 9px;
+  height: 12px;
+  opacity: 0;
+  content: '';
+}
+
+.spool-fast::before {
+  background:
+    var(--streak) 3px 0 / 6px 1.5px no-repeat,
+    var(--streak) 2px 10px / 6px 1.5px no-repeat;
+}
+
+.spool-fast::after {
+  background: var(--streak) 0 5px / 8px 1.5px no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Paused while the bar is hidden, so 2x costs nothing in the background. */
+  .spool-fast::before,
+  .spool-fast::after {
+    animation: spool-streak 0.5s linear infinite paused;
+  }
+
+  .spool-fast::after {
+    animation-delay: -0.25s;
+  }
+
+  .spool-bar:hover .spool-fast::before,
+  .spool-bar:hover .spool-fast::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes spool-streak {
+  0% { opacity: 0; transform: translateX(4px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-5px); }
+}

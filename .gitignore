@@ -1,0 +1,10 @@
+# Private build, not published
+personal/
+
+# Packaged builds
+*.zip
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
