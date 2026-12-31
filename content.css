@@ -4,15 +4,18 @@
   box-sizing: border-box;
 }
 
-/* Lines up with Instagram's sound icon: a 28px circle, 16px from the right and
-   bottom edges. The right offset leaves room for it plus an 8px gap. */
+/* Lines up with Instagram's sound icon, a 28px circle in the bottom right
+   corner. The right offset leaves room for it plus an 8px gap. */
 .spool-bar {
+  --edge: 16px;
+  --tint: rgba(50, 50, 50, 0.4);
+  --blur: blur(12px);
   position: absolute;
   z-index: 9999;
-  right: 52px;
-  bottom: 16px;
+  right: calc(var(--edge) + 36px);
+  bottom: var(--edge);
   /* On wide videos the caption sits bottom left, so the bar starts after it. */
-  left: max(16px, 100% - 500px);
+  left: max(var(--edge), 100% - 500px);
   display: flex;
   gap: 8px;
   height: 28px;
@@ -21,14 +24,21 @@
   pointer-events: none;
 }
 
+/* In the feed, the icon is closer to the corner and has no blur. */
+.spool-feed {
+  --edge: 12px;
+  --tint: rgba(43, 48, 54, 0.8);
+  --blur: none;
+}
+
 /* Same look as the sound icon. */
 .spool-track,
 .spool-button,
 .spool-time {
   height: 28px;
   border-radius: 14px;
-  background: rgba(50, 50, 50, 0.4);
-  backdrop-filter: blur(12px);
+  background: var(--tint);
+  backdrop-filter: var(--blur);
 }
 
 .spool-track,

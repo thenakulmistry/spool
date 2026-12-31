@@ -91,6 +91,8 @@
       shown = false;
       hideTime();
       showRate(rate);
+      // Instagram's sound icon looks different outside the Reels page.
+      bar.classList.toggle('spool-feed', !location.pathname.startsWith('/reels/'));
       host.append(bar);
     }
     if (!frame) tick();
