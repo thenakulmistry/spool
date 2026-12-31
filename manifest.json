@@ -3,6 +3,12 @@
   "name": "Spool",
   "version": "1.0.0",
   "description": "A minimal progress bar and 1x/2x toggle for Instagram Reels on desktop.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
   "content_scripts": [
     {
       "matches": ["https://www.instagram.com/*"],
